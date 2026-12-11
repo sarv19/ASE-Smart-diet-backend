@@ -1,6 +1,6 @@
 package com.group42.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.group42.model.entity.Ingredient;
 import com.group42.model.entity.MealDetail;
 

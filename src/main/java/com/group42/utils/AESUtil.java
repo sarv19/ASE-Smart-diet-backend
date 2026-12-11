@@ -2,7 +2,7 @@ package com.group42.utils;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.tomcat.util.codec.binary.Base64;
+import java.util.Base64;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
@@ -38,7 +38,7 @@ public class AESUtil {
                 IvParameterSpec iv = new IvParameterSpec(IV_SEED.getBytes(ENCODING));
                 cipher.init(Cipher.ENCRYPT_MODE, keySpec, iv);
                 byte[] encrypted = cipher.doFinal(content.getBytes(ENCODING));
-                return Base64.encodeBase64String(encrypted);
+                return Base64.getEncoder().encodeToString(encrypted);
             } catch (Exception e) {
                 log.info("AES_CBC encrypt exception:" + e.getMessage());
                 throw new RuntimeException(e);
@@ -62,7 +62,7 @@ public class AESUtil {
                 IvParameterSpec iv = new IvParameterSpec(IV_SEED.getBytes(ENCODING));
                 Cipher cipher = Cipher.getInstance(CIPHER_CBC_PADDING);
                 cipher.init(Cipher.DECRYPT_MODE, keySpec, iv);
-                byte[] decodeBase64 = Base64.decodeBase64(content);
+                byte[] decodeBase64 = Base64.getMimeDecoder().decode(content.replace('-', '+').replace('_', '/'));
                 byte[] decrypted = cipher.doFinal(decodeBase64);
                 return new String(decrypted, ENCODING);
             } catch (Exception e) {

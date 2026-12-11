@@ -79,3 +79,16 @@ The following guides illustrate how to use some features concretely:
 * [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
 * [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
 
+
+## Supported runtime and dependency maintenance
+
+The backend now uses Spring Boot 4.1, Spring Security 7, and the Jakarta APIs. Use Java 17 or later and Maven 3.9 or later. MyBatis Plus, PageHelper, Druid, and their Spring Boot starters are aligned with Spring Boot 4. The tracked duplicate `bin/pom.xml` uses the same dependency definitions to prevent stale vulnerability reports.
+
+```sh
+mvn test
+mvn package
+```
+
+The migration tests cover public and protected routes, method-level access rules, Base64/CBC compatibility, MyBatis lambda metadata, and application startup with a dedicated H2 in-memory data source. They disable SQL initialization and do not connect to a production database or execute migrations. Existing development and production configuration files must still be supplied appropriately when deploying.
+
+Grouped weekly Dependabot updates keep future dependency changes reviewable.

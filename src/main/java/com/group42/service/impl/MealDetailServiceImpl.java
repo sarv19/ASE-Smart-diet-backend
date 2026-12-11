@@ -1,6 +1,6 @@
 package com.group42.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.group42.dao.MealDetailMapper;
 import com.group42.model.bean.SuggestMealDetail;
 import com.group42.model.entity.Meal;

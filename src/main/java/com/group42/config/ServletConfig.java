@@ -3,7 +3,7 @@ package com.group42.config;
 import com.group42.utils.ServletUtils;
 import org.springframework.stereotype.Component;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Component
 public class ServletConfig {
